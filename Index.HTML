@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WALAL MARKET - African Trade Ecosystem</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a472a;
+            --primary-light: #2d6a4f;
+            --gold: #d4a02b;
+            --accent: #e76f51;
+            --bg-light: #f8f9fa;
+            --bg-dark: #1a1a2e;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: var(--bg-light);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background: var(--primary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        .logo span {
+            color: var(--white);
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.15);
+        }
+        .nav-links .badge {
+            background: var(--gold);
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .hero h1 .highlight {
+            color: var(--gold);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0.5rem auto;
+        }
+        .hero-buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--primary);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 160, 43, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+        }
+        .btn-success {
+            background: #2ecc71;
+            color: var(--white);
+        }
+        .btn-danger {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: var(--white);
+            padding: 2rem;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow);
+            margin: -2rem 2rem 2rem 2rem;
+            border-radius: var(--radius);
+            position: relative;
+            z-index: 10;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item .number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .stat-item .label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ===== ECOSYSTEM PILLARS ===== */
+        .section {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .section-title .gold {
+            color: var(--gold);
+        }
+        .section-sub {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary);
+            cursor: pointer;
+        }
+        .pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+        .pillar-card.b2b { border-top-color: #2d6a4f; }
+        .pillar-card.b2c { border-top-color: var(--gold); }
+        .pillar-card.c2c { border-top-color: var(--accent); }
+
+        .pillar-card .icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .pillar-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .pillar-card .pillar-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .pillar-card .pillar-badge.b2b { background: #d4edda; color: #155724; }
+        .pillar-card .pillar-badge.b2c { background: #fff3cd; color: #856404; }
+        .pillar-card .pillar-badge.c2c { background: #f8d7da; color: #721c24; }
+        .pillar-card ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .pillar-card ul li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #f1f2f6;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pillar-card ul li i {
+            color: var(--gold);
+            width: 20px;
+        }
+
+        /* ===== PRICING / MONETIZATION ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+        }
+        .pricing-card:hover {
+            border-color: var(--gold);
+            transform: scale(1.02);
+        }
+        .pricing-card.popular {
+            border-color: var(--gold);
+            background: #fffdf5;
+        }
+        .pricing-card.popular::before {
+            content: "⭐ MOST POPULAR";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--primary);
+            padding: 0.2rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .pricing-card .price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        .pricing-card .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+        .pricing-card .tier-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .pricing-card .commission {
+            background: #e8f5e9;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.85rem;
+            margin: 0.5rem 0;
+            color: #2e7d32;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        .pricing-card ul li {
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pricing-card ul li i {
+            color: #2ecc71;
+            width: 20px;
+        }
+        .pricing-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== NEGOTIATION ENGINE ===== */
+        .negotiation-panel {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+        .negotiation-panel .chat-area {
+            background: #f1f2f6;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+        .negotiation-panel .chat-area .msg {
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            max-width: 75%;
+            font-size: 0.9rem;
+        }
+        .negotiation-panel .chat-area .msg.buyer {
+            background: var(--primary);
+            color: var(--white);
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+        .negotiation-panel .chat-area .msg.seller {
+            background: var(--white);
+            color: var(--text);
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .negotiation-panel .chat-area .msg.system {
+            background: #fff3cd;
+            color: #856404;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 0.8rem;
+            max-width: 90%;
+            border-radius: 20px;
+        }
+        .negotiation-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .negotiation-input input, 
+        .negotiation-input select {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .negotiation-input input:focus,
+        .negotiation-input select:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+        .negotiation-input .btn {
+            padding: 0.7rem 1.5rem;
+        }
+
+        /* ===== RFQ SECTION ===== */
+        .rfq-board {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+        .rfq-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f1f2f6;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .rfq-item:last-child { border-bottom: none; }
+        .rfq-item .rfq-title {
+            font-weight: 600;
+        }
+        .rfq-item .rfq-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .rfq-item .rfq-badge {
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .rfq-item .btn {
+            padding: 0.4rem 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .dash-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .dash-card .dash-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .dash-card .dash-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+        .dash-card .dash-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== TOGGLE TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid #dfe6e9;
+            background: var(--white);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+        .tab-btn:hover:not(.active) {
+            border-color: var(--gold);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 1rem; padding: 1rem; }
+            .nav-links { gap: 0.8rem; justify-content: center; }
+            .hero h1 { font-size: 2.2rem; }
+            .stats-bar { margin: -1rem 1rem 1rem 1rem; padding: 1rem; gap: 1rem; }
+            .stat-item .number { font-size: 1.8rem; }
+            .section { padding: 2rem 1rem; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .negotiation-input { flex-direction: column; }
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 999;
+            max-width: 350px;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast .toast-title {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .toast .toast-body {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.2rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-dark);
+            color: rgba(255,255,255,0.7);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        .footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .footer .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer .footer-links a:hover {
+            color: var(--gold);
+        }
+        .footer .copy {
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="logo">WALAL <span>MARKET</span></div>
+    <div class="nav-links">
+        <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+        <a href="#pillars"><i class="fas fa-layer-group"></i> Ecosystem</a>
+        <a href="#pricing"><i class="fas fa-tags"></i> Plans</a>
+        <a href="#negotiate"><i class="fas fa-handshake"></i> Negotiate</a>
+        <a href="#rfq"><i class="fas fa-clipboard-list"></i> RFQ</a>
+        <a href="#dashboard"><i class="fas fa-chart-simple"></i> Dashboard</a>
+        <a href="#" class="btn btn-primary" style="padding:0.4rem 1.2rem; font-size:0.85rem;">
+            <i class="fas fa-store"></i> Sell
+        </a>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <h1>Connect. Negotiate. <span class="highlight">Trade.</span></h1>
+    <p>The complete African trade ecosystem — B2B, B2C, C2C — where buyers and sellers meet, haggle, and build lasting partnerships.</p>
+    <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="switchTab('buyer')"><i class="fas fa-user-plus"></i> Start Buying</button>
+        <button class="btn btn-secondary" onclick="switchTab('seller')"><i class="fas fa-store-alt"></i> Start Selling</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('negotiate').scrollIntoView({behavior:'smooth'})">
+            <i class="fas fa-comments"></i> Try Negotiation
+        </button>
+    </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="number" id="liveUsers">2,847</div>
+        <div class="label"><i class="fas fa-circle" style="color:#2ecc71; font-size:0.6rem;"></i> Live Users</div>
+    </div>
+    <div class="stat-item">
+        <div class="number">₦14.2M</div>
+        <div class="label">Today's Trade Volume</div>
+    </div>
+    <div class="stat-item">
+        <div class="number">1,203</div>
+        <div class="label">Active Sellers</div>
+    </div>
+    <div class="stat-item">
+        <div class="number">4.8★</div>
+        <div class="label">Avg. Trust Score</div>
+    </div>
+</div>
+
+<!-- ===== PILLARS ===== -->
+<section class="section" id="pillars">
+    <h2 class="section-title">The <span class="gold">Three Pillars</span> of Trade</h2>
+    <p class="section-sub">One ecosystem. Three marketplaces. Every trade level covered.</p>
+
+    <div class="pillar-grid">
+        <div class="pillar-card b2b" onclick="showToast('B2B SOURCE','Bulk wholesale. Factories, farmers, importers — volume deals only.')">
+            <div class="icon">🏭</div>
+            <span class="pillar-badge b2b">B2B • SOURCE</span>
+            <h3>Wholesale & Manufacturing Hub</h3>
+            <ul>
+                <li><i class="fas fa-check"></i> Bulk orders (100+ units)</li>
+                <li><i class="fas fa-check"></i> Request for Quotation (RFQ)</li>
+                <li><i class="fas fa-check"></i> Supplier verification & escrow</li>
+                <li><i class="fas fa-check"></i> Negotiated pricing tiers</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%; justify-content:center; background:var(--primary); color:var(--white);">
+                Source Products <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="pillar-card b2c" onclick="showToast('B2C BAZAAR','Brands selling direct to consumers. Quality guaranteed.')">
+            <div class="icon">🛍️</div>
+            <span class="pillar-badge b2c">B2C • BAZAAR</span>
+            <h3>Brand-to-Consumer Retail</h3>
+            <ul>
+                <li><i class="fas fa-check"></i> Premium brands & flagship stores</li>
+                <li><i class="fas fa-check"></i> Authenticity badges</li>
+                <li><i class="fas fa-check"></i> Fast delivery & easy returns</li>
+                <li><i class="fas fa-check"></i> Seasonal market campaigns</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%; justify-content:center; background:var(--gold); color:var(--white);">
+                Shop the Bazaar <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="pillar-card c2c" onclick="showToast('C2C VILLAGE','Peer-to-peer. Second-hand, crafts, live auctions — the digital marketplace.')">
+            <div class="icon">🏘️</div>
+            <span class="pillar-badge c2c">C2C • VILLAGE</span>
+            <h3>Open Social Bazaar</h3>
+            <ul>
+                <li><i class="fas fa-check"></i> Anyone can sell — zero barriers</li>
+                <li><i class="fas fa-check"></i> Live video auctions</li>
+                <li><i class="fas fa-check"></i> Haggling & negotiation</li>
+                <li><i class="fas fa-check"></i> Community trust ratings</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%; justify-content:center; background:var(--accent); color:var(--white);">
+                Join the Village <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRICING / MONETIZATION ===== -->
+<section class="section" id="pricing">
+    <h2 class="section-title">Seller <span class="gold">Plans</span></h2>
+    <p class="section-sub">Choose how you want to sell — free, subscribe, or pay only on commission.</p>
+
+    <div class="pricing-grid">
+        <!-- FREE -->
+        <div class="pricing-card">
+            <div class="tier-name">🌱 Free</div>
+            <div class="price">$0 <small>/mo</small></div>
+            <div class="commission">Commission: 5%</div>
+            <ul>
+                <li><i class="fas fa-check"></i> 10 products</li>
+                <li><i class="fas fa-check"></i> Basic inquiries</li>
+                <li><i class="fas fa-check"></i> Standard search ranking</li>
+                <li><i class="fas fa-check"></i> 10 RFQ responses/month</li>
+            </ul>
+            <button class="btn btn-secondary" style="border-color:var(--primary); color:var(--primary);" onclick="showToast('Free Plan','You\'re on the Free Plan. 5% commission on sales.')">
+                <i class="fas fa-check-circle"></i> Current Plan
+            </button>
+        </div>
+
+        <!-- SUBSCRIPTION -->
+        <div class="pricing-card popular">
+            <div class="tier-name">🚀 Growth</div>
+            <div class="price">$79 <small>/mo</small></div>
+            <div class="commission">Commission: 3%</div>
+            <ul>
+                <li><i class="fas fa-check"></i> Unlimited products</li>
+                <li><i class="fas fa-check"></i> Premium search ranking</li>
+                <li><i class="fas fa-check"></i> Unlimited RFQ responses</li>
+                <li><i class="fas fa-check"></i> Verified badge</li>
+                <li><i class="fas fa-check"></i> Dedicated account manager</li>
+            </ul>
+            <button class="btn btn-primary" onclick="showToast('Growth Plan','Upgraded! You now have premium visibility and 3% commission.')">
+                <i class="fas fa-rocket"></i> Upgrade Now
+            </button>
+        </div>
+
+        <!-- COMMISSION ONLY -->
+        <div class="pricing-card">
+            <div class="tier-name">📊 Volume</div>
+            <div class="price">$0 <small>/mo</small></div>
+            <div class="commission">Commission: 8–12% (sliding)</div>
+            <ul>
+                <li><i class="fas fa-check"></i> No monthly fee</li>
+                <li><i class="fas fa-check"></i> Top search placement</li>
+                <li><i class="fas fa-check"></i> Dedicated account executive</li>
+                <li><i class="fas fa-check"></i> Trade assurance coverage</li>
+                <li><i class="fas fa-check"></i> Multi-currency pricing</li>
+            </ul>
+            <button class="btn btn-success" onclick="showToast('Volume Plan','Pay only when you sell. 8% on orders under $5K, 10% on $5K–$20K, 12% above.')">
+                <i class="fas fa-chart-line"></i> Activate
+            </button>
+        </div>
+
+        <!-- ENTERPRISE -->
+        <div class="pricing-card">
+            <div class="tier-name">👑 Enterprise</div>
+            <div class="price">Custom</div>
+            <div class="commission">Commission: 2–5%</div>
+            <ul>
+                <li><i class="fas fa-check"></i> Everything in Volume</li>
+                <li><i class="fas fa-check"></i> Private trading floor</li>
+                <li><i class="fas fa-check"></i> Supply chain financing</li>
+                <li><i class="fas fa-check"></i> Dedicated API integration</li>
+                <li><i class="fas fa-check"></i> Co-marketing campaigns</li>
+            </ul>
+            <button class="btn btn-secondary" style="background:var(--bg-dark); color:var(--white); border:none;" onclick="showToast('Enterprise','Contact our team for a custom quote.')">
+                <i class="fas fa-handshake"></i> Contact Sales
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NEGOTIATION ENGINE ===== -->
+<section class="section" id="negotiate">
+    <h2 class="section-title">Live <span class="gold">Negotiation</span> Engine</h2>
+    <p class="section-sub">Real-time haggling. Just like the physical market — but digital.</p>
+
+    <div class="negotiation-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+                <strong><i class="fas fa-handshake"></i> Negotiation Room: #NEG-3847</strong>
+                <span style="margin-left:0.5rem; font-size:0.85rem; color:var(--text-light);">🔒 Secured · Escrow Protected</span>
+            </div>
+            <span style="background:#e8f5e9; padding:0.2rem 0.8rem; border-radius:20px; font-size:0.8rem; color:#2e7d32;">
+                <i class="fas fa-circle" style="color:#2ecc71; font-size:0.5rem;"></i> 2 participants
+            </span>
+        </div>
+
+        <div class="chat-area" id="chatArea">
+            <div class="msg buyer">📦 I need 500 units of shea butter, organic. Price?</div>
+            <div class="msg seller">🌿 We can do $4.20/unit for 500. MOQ is 100.</div>
+            <div class="msg buyer">🤝 That's high. I see $3.80 from another seller. Can you match?</div>
+            <div class="msg seller">📊 For 1,000 units I can do $3.90. Meet me at 800 units for $4.00.</div>
+            <div class="msg system">🔄 COUNTER-OFFER: Buyer offered $3.90 for 750 units · Seller offered $4.00 for 800 units</div>
+            <div class="msg buyer">✅ Deal. 800 units at $4.00. Send contract.</div>
+            <div class="msg seller">📄 Contract generated. Payment via escrow. Shipping within 48hrs.</div>
+        </div>
+
+        <div class="negotiation-input">
+            <select id="msgRole">
+                <option value="buyer">🛒 You (Buyer)</option>
+                <option value="seller">🏪 You (Seller)</option>
+            </select>
+            <input type="text" id="msgInput" placeholder="Type your negotiation message..." onkeypress="if(event.key==='Enter') sendMessage()" />
+            <button class="btn btn-primary" onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+            <button class="btn btn-secondary" onclick="generateCounterOffer()" style="background:#f1f2f6; color:var(--text);">
+                <i class="fas fa-gavel"></i> Counter
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== RFQ BOARD ===== -->
+<section class="section" id="rfq">
+    <h2 class="section-title">Request for Quotation <span class="gold">(RFQ)</span> Board</h2>
+    <p class="section-sub">Buyers post needs. Sellers bid. The best offer wins.</p>
+
+    <div class="rfq-board">
+        <div class="rfq-item">
+            <div>
+                <div class="rfq-title">🛢️ Crude Palm Oil · 10,000 Liters</div>
+                <div class="rfq-meta">Posted by: AgriCorp Ltd · Lagos · 2hrs ago</div>
+            </div>
+            <span class="rfq-badge">5 Bids</span>
+            <button class="btn btn-primary" style="padding:0.3rem 1.2rem; font-size:0.8rem;" onclick="showToast('RFQ Bid','Your bid for Palm Oil has been submitted.')">
+                <i class="fas fa-gavel"></i> Bid Now
+            </button>
+        </div>
+
+        <div class="rfq-item">
+            <div>
+                <div class="rfq-title">📱 Smartphones · 500 units (Mid-range)</div>
+                <div class="rfq-meta">Posted by: TechWave · Nairobi · 5hrs ago</div>
+            </div>
+            <span class="rfq-badge">12 Bids</span>
+            <button class="btn btn-primary" style="padding:0.3rem 1.2rem; font-size:0.8rem;" onclick="showToast('RFQ Bid','Your bid for Smartphones has been submitted.')">
+                <i class="fas fa-gavel"></i> Bid Now
+            </button>
+        </div>
+
+        <div class="rfq-item">
+            <div>
+                <div class="rfq-title">🌽 Organic Maize · 20 metric tons</div>
+                <div class="rfq-meta">Posted by: FreshHarvest · Accra · 8hrs ago</div>
+            </div>
+            <span class="rfq-badge">3 Bids</span>
+            <button class="btn btn-primary" style="padding:0.3rem 1.2rem; font-size:0.8rem;" onclick="showToast('RFQ Bid','Your bid for Organic Maize has been submitted.')">
+                <i class="fas fa-gavel"></i> Bid Now
+            </button>
+        </div>
+
+        <div style="text-align:center; margin-top:1rem;">
+            <button class="btn btn-secondary" onclick="showToast('Post RFQ','Open the RFQ form to post your buying needs.')">
+                <i class="fas fa-plus-circle"></i> Post New RFQ
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DASHBOARD ===== -->
+<section class="section" id="dashboard">
+    <h2 class="section-title">Live <span class="gold">Ecosystem</span> Dashboard</h2>
+    <p class="section-sub">Real-time pulse of the Walal Market.</p>
+
+    <div class="dashboard-grid">
+        <div class="dash-card">
+            <div class="dash-icon"><i class="fas fa-store"></i></div>
+            <div class="dash-number" id="sellerCount">1,203</div>
+            <div class="dash-label">Active Sellers</div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon"><i class="fas fa-users"></i></div>
+            <div class="dash-number" id="buyerCount">4,891</div>
+            <div class="dash-label">Active Buyers</div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon"><i class="fas fa-handshake"></i></div>
+            <div class="dash-number">342</div>
+            <div class="dash-label">Live Negotiations</div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon"><i class="fas fa-file-invoice"></i></div>
+            <div class="dash-number">1,847</div>
+            <div class="dash-label">RFQs Posted Today</div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon"><i class="fas fa-star"></i></div>
+            <div class="dash-number">4.8</div>
+            <div class="dash-label">Avg. Trust Score</div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon"><i class="fas fa-clock"></i></div>
+            <div class="dash-number">2.4min</div>
+            <div class="dash-label">Avg. Response Time</div>
+        </div>
+    </div>
+
+    <!-- Tabs for switching role view -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('buyer')" id="tabBuyer"><i class="fas fa-user"></i> Buyer View</button>
+        <button class="tab-btn" onclick="switchTab('seller')" id="tabSeller"><i class="fas fa-store"></i> Seller View</button>
+    </div>
+
+    <div id="rolePanel" style="background:var(--white); border-radius:var(--radius); padding:2rem; box-shadow:var(--shadow);">
+        <div id="buyerView">
+            <h3><i class="fas fa-shopping-cart" style="color:var(--gold);"></i> Buyer Dashboard</h3>
+            <p style="color:var(--text-light);">You have <strong>6 active RFQs</strong> · <strong>12 quotes</strong> received · <strong>3 negotiations</strong> in progress.</p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+                <button class="btn btn-primary" onclick="showToast('Post RFQ','RFQ form opened. Post your buying needs.')"><i class="fas fa-plus"></i> Post RFQ</button>
+                <button class="btn btn-secondary" onclick="showToast('Messages','You have 8 unread messages from sellers.')"><i class="fas fa-envelope"></i> Messages <span style="background:var(--accent); color:white; padding:0 0.5rem; border-radius:20px;">8</span></button>
+                <button class="btn btn-secondary" onclick="showToast('Orders','You have 2 pending orders and 1 in transit.')"><i class="fas fa-box"></i> My Orders</button>
+            </div>
+        </div>
+        <div id="sellerView" style="display:none;">
+            <h3><i class="fas fa-store-alt" style="color:var(--gold);"></i> Seller Dashboard</h3>
+            <p style="color:var(--text-light);">You have <strong>47 product listings</strong> · <strong>23 inquiries</strong> · <strong>8 active negotiations</strong>.</p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem;">
+                <button class="btn btn-primary" onclick="showToast('Add Product','Product listing form opened.')"><i class="fas fa-plus"></i> Add Product</button>
+                <button class="btn btn-secondary" onclick="showToast('Analytics','Your store views: 2,384 · Conversion: 4.2% · Revenue: $12,450 this month.')"><i class="fas fa-chart-bar"></i> Analytics</button>
+                <button class="btn btn-secondary" onclick="showToast('Upgrade','You are on the Growth Plan. View upgrade options.')"><i class="fas fa-crown"></i> Upgrade Plan</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#"><i class="fas fa-info-circle"></i> About</a>
+        <a href="#"><i class="fas fa-shield-alt"></i> Trust & Safety</a>
+        <a href="#"><i class="fas fa-truck"></i> Logistics</a>
+        <a href="#"><i class="fas fa-credit-card"></i> Walal Pay</a>
+        <a href="#"><i class="fas fa-headset"></i> Help Center</a>
+    </div>
+    <div class="copy">
+        <p>© 2026 Walal Market · The Complete African Trade Ecosystem</p>
+        <p style="font-size:0.8rem; margin-top:0.3rem; opacity:0.6;">
+            B2B · B2C · C2C · Free · Subscription · Commission · Enterprise
+        </p>
+    </div>
+</footer>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">
+    <div class="toast-title" id="toastTitle">Success</div>
+    <div class="toast-body" id="toastBody">Action completed.</div>
+</div>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+    // ===== TOAST SYSTEM =====
+    function showToast(title, body) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastTitle').textContent = title;
+        document.getElementById('toastBody').textContent = body;
+        toast.classList.add('show');
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3500);
+    }
+
+    // ===== NEGOTIATION CHAT =====
+    function sendMessage() {
+        const input = document.getElementById('msgInput');
+        const role = document.getElementById('msgRole').value;
+        const text = input.value.trim();
+        if (!text) return;
+
+        const chat = document.getElementById('chatArea');
+        const msg = document.createElement('div');
+        msg.className = `msg ${role}`;
+        const roleLabel = role === 'buyer' ? '🛒 You (Buyer)' : '🏪 You (Seller)';
+        msg.textContent = `${roleLabel}: ${text}`;
+        chat.appendChild(msg);
+        chat.scrollTop = chat.scrollHeight;
+        input.value = '';
+
+        // Auto-reply simulation after 1.2s
+        setTimeout(() => {
+            const reply = document.createElement('div');
+            const replies = [
+                "🤝 I'll check with my supplier and get back to you.",
+                "📊 Can we meet in the middle on price?",
+                "📦 Samples available. I can ship by tomorrow.",
+                "✅ I agree to those terms. Drafting the contract now.",
+                "💰 Payment via escrow? I'm comfortable with that.",
+                "🔄 Let me counter-offer: 10% discount if you order 20% more."
+            ];
+            const roleReply = role === 'buyer' ? 'seller' : 'buyer';
+            reply.className = `msg ${roleReply}`;
+            const replyLabel = roleReply === 'buyer' ? '🛒 Buyer' : '🏪 Seller';
+            reply.textContent = `${replyLabel}: ${replies[Math.floor(Math.random() * replies.length)]}`;
+            chat.appendChild(reply);
+            chat.scrollTop = chat.scrollHeight;
+
+            // Sometimes add a system message
+            if (Math.random() > 0.6) {
+                setTimeout(() => {
+                    const sys = document.createElement('div');
+                    sys.className = 'msg system';
+                    sys.textContent = '📋 System: Counter-offer logged. Awaiting confirmation.';
+                    chat.appendChild(sys);
+                    chat.scrollTop = chat.scrollHeight;
+                }, 800);
+            }
+        }, 1200);
+    }
+
+    function generateCounterOffer() {
+        const chat = document.getElementById('chatArea');
+        const offers = [
+            '📊 Counter-offer: 800 units @ $3.85/unit',
+            '📊 Counter-offer: 1,200 units @ $3.70/unit + free shipping',
+            '📊 Counter-offer: 600 units @ $4.10/unit with 30-day payment terms',
+            '📊 Counter-offer: 5,000 units @ $3.40/unit (MOQ increased)',
+        ];
+        const sys = document.createElement('div');
+        sys.className = 'msg system';
+        sys.textContent = `🔄 ${offers[Math.floor(Math.random() * offers.length)]}`;
+        chat.appendChild(sys);
+        chat.scrollTop = chat.scrollHeight;
+        showToast('Counter-Offer Generated', 'A new counter-offer has been posted to the negotiation.');
+    }
+
+    // ===== ROLE TAB SWITCHING =====
+    function switchTab(role) {
+        const buyerView = document.getElementById('buyerView');
+        const sellerView = document.getElementById('sellerView');
+        const tabBuyer = document.getElementById('tabBuyer');
+        const tabSeller = document.getElementById('tabSeller');
+
+        if (role === 'buyer') {
+            buyerView.style.display = 'block';
+            sellerView.style.display = 'none';
+            tabBuyer.classList.add('active');
+            tabSeller.classList.remove('active');
+            showToast('Buyer Mode', 'You are now viewing the marketplace as a buyer.');
+        } else {
+            buyerView.style.display = 'none';
+            sellerView.style.display = 'block';
+            tabSeller.classList.add('active');
+            tabBuyer.classList.remove('active');
+            showToast('Seller Mode', 'You are now viewing the marketplace as a seller.');
+        }
+    }
+
+    // ===== LIVE USER COUNTER (simulated) =====
+    setInterval(() => {
+        const el = document.getElementById('liveUsers');
+        const current = parseInt(el.textContent.replace(/,/g, ''));
+        const delta = Math.floor(Math.random() * 7) - 3;
+        const newVal = Math.max(1500, current + delta);
+        el.textContent = newVal.toLocaleString();
+    }, 5000);
+
+    // ===== DASHBOARD COUNTERS (simulated) =====
+    setInterval(() => {
+        const sellers = document.getElementById('sellerCount');
+        const buyers = document.getElementById('buyerCount');
+        if (sellers) {
+            const s = parseInt(sellers.textContent.replace(/,/g, ''));
+            sellers.textContent = (s + Math.floor(Math.random() * 3) - 1).toLocaleString();
+        }
+        if (buyers) {
+            const b = parseInt(buyers.textContent.replace(/,/g, ''));
+            buyers.textContent = (b + Math.floor(Math.random() * 5) - 2).toLocaleString();
+        }
+    }, 8000);
+
+    // ===== KEYBOARD SHORTCUT: Ctrl+Enter to send =====
+    document.getElementById('msgInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && e.ctrlKey) {
+            sendMessage();
+        }
+    });
+
+    // ===== INITIAL TOAST =====
+    setTimeout(() => {
+        showToast('🚀 Walal Market Live', 'The complete trade ecosystem is ready. Start negotiating!');
+    }, 800);
+</script>
+
+</body>
+</html>
